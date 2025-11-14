@@ -1,0 +1,485 @@
+
+/* -------------------- HEADER -------------------- */
+header {
+    width: 100%;
+    background: #fff;
+    box-shadow: var(--shadow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* NAV */
+nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* PANIER */
+.nav-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-right img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--primary-color);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+/* AUTH BUTTONS */
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.auth-buttons button {
+    padding: 8px 18px;
+    border-radius: 25px;
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Connexion */
+.login-btn {
+    color: var(--primary-color);
+}
+
+.login-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Inscription */
+.sigup-btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+.sigup-btn:hover {
+    background: #019870;
+}
+
+/* -------------------- HAMBURGER MENU -------------------- */
+.humburger {
+    width: 35px;
+    height: 26px;
+    position: relative;
+    cursor: pointer;
+    display: none;
+}
+
+.humburger span {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-color);
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+.humburger span:nth-child(1) {
+    top: 0;
+}
+.humburger span:nth-child(2) {
+    top: 11px;
+}
+.humburger span:nth-child(3) {
+    bottom: 0;
+}
+
+/* Animation open */
+.humburger.active span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 11px;
+}
+.humburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.humburger.active span:nth-child(3) {
+    transform: rotate(-45deg);
+    bottom: 11px;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width: 950px) {
+
+    /* Hide links */
+    .nav-links,
+    .auth-buttons {
+        display: none;
+    }
+
+    /* Show hamburger */
+    .humburger {
+        display: block;
+    }
+
+    /* Menu mobile */
+    .nav-links.active {
+        display: block;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 0;
+        text-align: center;
+        box-shadow: var(--shadow);
+        animation: showMenu 0.3s ease;
+    }
+
+    .nav-links.active a {
+        display: block;
+        padding: 12px 0;
+        font-size: 1.1rem;
+    }
+
+    /* Anim */
+    @keyframes showMenu {
+        from { opacity: 0; transform: translateY(-15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+
+/* -------------------- VARIABLES -------------------- */
+:root {
+    --primary-color: #00b894;
+    --secondary-color: #2d3436;
+    --text-light: #636e72;
+    --bg-light: #f5f6fa;
+    --shadow: 0 4px 10px rgba(0,0,0,0.1);
+    --radius: 15px;
+}
+
+/* -------------------- RESET -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-light);
+    color: var(--secondary-color);
+    line-height: 1.5;
+}
+
+/* -------------------- SECTION HOME -------------------- */
+.home {
+    padding: 150px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+}
+
+.left-img h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.left-img img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.4s ease;
+}
+
+.left-img img:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+/* RIGHT TEXT */
+.right .text-right {
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.right h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+}
+
+.right p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.button .btn {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button .btn:hover {
+    background: #019870;
+    transform: translateY(-3px);
+}
+
+/* -------------------- COLLECTION -------------------- */
+.container_collection {
+    padding: 80px 8%;
+}
+
+.container_collection .info h1 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.container_collection .info span {
+    color: var(--primary-color);
+}
+
+.collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.collection div {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.collection div:hover {
+    transform: translateY(-8px);
+}
+
+.collection h1 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.collection h1 span {
+    color: var(--primary-color);
+}
+
+.collection img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+}
+
+.collection p {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.collection button {
+    padding: 10px 25px;
+    border-radius: 25px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.collection button:hover {
+    background: #019870;
+}
+
+/* -------------------- ABOUT -------------------- */
+.container_about {
+    padding: 80px 8%;
+}
+
+.container_about .info h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.4rem;
+}
+
+.container_about span {
+    color: var(--primary-color);
+}
+
+.container__ME {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.container__ME .left img {
+    width: 350px;
+    height: 400px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.container__ME .right h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.container__ME .right p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.container__ME button {
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    background: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container__ME button:hover {
+    background: #019870;
+}
+
+/* -------------------- CONTACT -------------------- */
+#Contact {
+    padding: 60px 8%;
+    background: #fff;
+}
+
+#Contact .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+}
+
+.row h1 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.row ul {
+    list-style: none;
+}
+
+.row ul li {
+    margin: 8px 0;
+}
+
+.row a {
+    text-decoration: none;
+    color: var(--secondary-color);
+}
+
+.clos4 input {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.clos4 button {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary-color);
+    border: none;
+    color: white;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.clos4 button:hover {
+    background: #019870;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width: 900px) {
+    .home {
+        text-align: center;
+    }
+
+    .button {
+        justify-content: center;
+    }
+
+    .container__ME {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .right h1 {
+        font-size: 1.9rem;
+    }
+
+    .left-img h1 {
+        font-size: 2rem;
+    }
+
+    .collection img,
+    .container__ME .left img {
+        height: 300px;
+    }
+}
